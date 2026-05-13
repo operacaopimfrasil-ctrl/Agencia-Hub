@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUB — Transformamos Atenção em Clientes</title>
+  <meta name="description" content="Sites, tráfego pago, automações e estratégias para empresas que querem crescer de verdade. HUB Agência de Marketing Digital.">
+  <meta name="keywords" content="agência de marketing, tráfego pago, landing pages, sites, automação whatsapp, branding, funis de conversão">
+  <meta property="og:title" content="HUB — Transformamos Atenção em Clientes">
+  <meta property="og:description" content="Sites, tráfego pago, automações e estratégias para empresas que querem crescer de verdade.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:    #050505;
+      --graphite: #111111;
+      --white:    #ffffff;
+      --gray:     #9ca3af;
+      --border:   rgba(255,255,255,0.08);
+      --glass:    rgba(255,255,255,0.04);
+      --glass-h:  rgba(255,255,255,0.07);
+      --wa:       #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+
+    /* ─── UTILS ─────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; }
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .h2 {
+      font-size: clamp(30px, 4.5vw, 54px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    .sub {
+      font-size: 17px;
+      color: var(--gray);
+      line-height: 1.75;
+      max-width: 520px;
+    }
+    section { padding: 108px 24px; }
+
+    /* ─── REVEAL ─────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(.16,1,.3,1),
+                  transform 0.75s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── NAVBAR ─────────────────────────────── */
+    #nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 40px;
+      transition: padding .35s, background .35s, border-color .35s;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.scrolled {
+      padding: 14px 40px;
+      background: rgba(5,5,5,.93);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom-color: var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { height: 38px; width: auto; object-fit: contain; display: block; }
+    .nav-logo-txt {
+      font-size: 22px; font-weight: 900; letter-spacing: -1px; color: var(--white);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a {
+      color: var(--gray); text-decoration: none;
+      font-size: 14px; font-weight: 400;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--white) !important;
+      color: var(--black) !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 14px !important;
+      transition: background .25s, transform .25s !important;
+    }
+    .nav-cta:hover { background: #e8e8e8 !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── HERO ───────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255,255,255,.065) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 85% 15%, rgba(255,255,255,.025) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 15% 85%, rgba(255,255,255,.018) 0%, transparent 55%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 40%, black 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 40%, black 20%, transparent 100%);
+    }
+    .hero-content { position: relative; max-width: 920px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 12px; color: var(--gray);
+      margin-bottom: 36px;
+      backdrop-filter: blur(12px);
+      animation: fadeDown .7s ease both;
+    }
+    .hero-badge i {
+      width: 6px; height: 6px; background: #fff; border-radius: 50%;
+      animation: blink 2.2s infinite;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 7.5vw, 88px);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -2.5px;
+      margin-bottom: 26px;
+      animation: fadeUp .85s ease .08s both;
+    }
+    .hero h1 em { font-style: normal; color: var(--gray); }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--gray); line-height: 1.75;
+      max-width: 580px; margin: 0 auto 52px;
+      animation: fadeUp .85s ease .18s both;
+    }
+    .hero-btns {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .85s ease .28s both;
+    }
+    .btn-w {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--white); color: var(--black);
+      padding: 16px 32px; border-radius: 10px;
+      font-size: 15px; font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--white);
+      transition: all .3s;
+    }
+    .btn-w:hover {
+      background: transparent; color: var(--white);
+      box-shadow: 0 8px 32px rgba(255,255,255,.1);
+      transform: translateY(-2px);
+    }
+    .btn-o {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: transparent; color: var(--white);
+      padding: 16px 32px; border-radius: 10px;
+      font-size: 15px; font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: all .3s;
+    }
+    .btn-o:hover {
+      border-color: rgba(255,255,255,.28);
+      background: var(--glass-h);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+      animation: arrowBounce 2.4s ease-in-out infinite;
+      color: var(--gray);
+    }
+    .hero-scroll svg { width: 22px; height: 22px; }
+
+    /* ─── STATS BAR ──────────────────────────── */
+    .stats-bar {
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--graphite);
+    }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      text-align: center; gap: 24px;
+    }
+    .stat-val {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 800; letter-spacing: -2px;
+      line-height: 1; margin-bottom: 8px;
+    }
+    .stat-lbl { font-size: 13px; color: var(--gray); }
+
+    /* ─── SERVICES ───────────────────────────── */
+    .services {
+      background: var(--graphite);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .services-hd { margin-bottom: 56px; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    .svc {
+      background: var(--graphite); padding: 40px 36px;
+      transition: background .3s; position: relative; overflow: hidden; cursor: default;
+    }
+    .svc::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.045) 0%, transparent 55%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .svc:hover { background: #181818; }
+    .svc:hover::after { opacity: 1; }
+    .svc-icon {
+      width: 48px; height: 48px;
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px; transition: all .3s;
+    }
+    .svc:hover .svc-icon { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.09); }
+    .svc-icon svg { width: 22px; height: 22px; stroke: var(--white); }
+    .svc h3 { font-size: 17px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 10px; }
+    .svc p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+
+    /* ─── DIFERENCIAIS ───────────────────────── */
+    .dif-grid {
+      display: grid; grid-template-columns: repeat(5,1fr);
+      gap: 16px; margin-top: 60px;
+    }
+    .dif {
+      padding: 32px 22px; text-align: center;
+      border: 1px solid var(--border); border-radius: 16px;
+      background: var(--glass); backdrop-filter: blur(10px);
+      transition: all .35s;
+    }
+    .dif:hover {
+      border-color: rgba(255,255,255,.2);
+      background: var(--glass-h);
+      transform: translateY(-5px);
+    }
+    .dif-num {
+      font-size: 38px; font-weight: 800; letter-spacing: -2px;
+      line-height: 1; margin-bottom: 14px;
+    }
+    .dif h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .dif p { font-size: 13px; color: var(--gray); line-height: 1.55; }
+
+    /* ─── PROCESSO ───────────────────────────── */
+    .processo {
+      background: var(--graphite);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .proc-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 16px; margin-top: 60px;
+    }
+    .proc-step {
+      padding: 36px 28px;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--black); transition: all .3s; position: relative;
+    }
+    .proc-step:hover { border-color: rgba(255,255,255,.15); background: #090909; }
+    .proc-bg-num {
+      font-size: 72px; font-weight: 900; letter-spacing: -5px;
+      color: rgba(255,255,255,.05); line-height: 1; margin-bottom: 10px;
+      user-select: none;
+    }
+    .proc-icon {
+      width: 40px; height: 40px; background: var(--white);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .proc-icon svg { width: 20px; height: 20px; stroke: var(--black); }
+    .proc-step h3 { font-size: 19px; font-weight: 700; letter-spacing: -.4px; margin-bottom: 10px; }
+    .proc-step p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+
+    /* ─── PLANOS ─────────────────────────────── */
+    .planos-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 20px; margin-top: 60px;
+    }
+    .plano {
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 40px 32px; background: var(--glass);
+      transition: all .4s; position: relative; overflow: hidden;
+    }
+    .plano::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+      opacity: 0; transition: opacity .35s;
+    }
+    .plano:hover { border-color: rgba(255,255,255,.16); background: var(--glass-h); transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,.55); }
+    .plano:hover::before { opacity: 1; }
+    .plano.feat { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.055); }
+    .plano.feat::before { opacity: 1; }
+    .plano-badge {
+      display: inline-block; padding: 4px 12px;
+      background: var(--white); color: var(--black);
+      border-radius: 100px; font-size: 10px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .plano-name { font-size: 11px; font-weight: 600; color: var(--gray); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px; }
+    .plano-price { font-size: 46px; font-weight: 800; letter-spacing: -2.5px; line-height: 1; margin-bottom: 6px; }
+    .plano-desc { font-size: 13px; color: var(--gray); margin-bottom: 28px; line-height: 1.6; }
+    .plano-features { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 11px; }
+    .plano-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #d1d5db; line-height: 1.5; }
+    .plano-features li::before {
+      content: '';
+      flex-shrink: 0; width: 15px; height: 15px; margin-top: 2px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .btn-plan {
+      display: block; width: 100%; text-align: center;
+      padding: 14px 20px; border-radius: 10px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all .3s;
+    }
+    .btn-plan-o { border: 1px solid var(--border); color: var(--white); }
+    .btn-plan-o:hover { border-color: rgba(255,255,255,.3); background: var(--glass-h); }
+    .btn-plan-s { background: var(--white); color: var(--black); }
+    .btn-plan-s:hover { background: #ebebeb; transform: translateY(-1px); }
+
+    /* ─── FAQ ────────────────────────────────── */
+    .faq {
+      background: var(--graphite);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-list { margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; cursor: pointer;
+      font-size: 16px; font-weight: 600; gap: 16px;
+      transition: color .25s; user-select: none;
+    }
+    .faq-q:hover { color: #c8c8c8; }
+    .faq-ico {
+      flex-shrink: 0; width: 26px; height: 26px;
+      border: 1px solid var(--border); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .3s; font-size: 18px; color: var(--gray); line-height: 1;
+    }
+    .faq-item.open .faq-ico { background: var(--white); border-color: var(--white); color: var(--black); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .42s cubic-bezier(.4,0,.2,1), padding .3s;
+    }
+    .faq-a p { padding-bottom: 22px; font-size: 15px; color: var(--gray); line-height: 1.75; }
+    .faq-item.open .faq-a { max-height: 400px; }
+
+    /* ─── CTA FINAL ──────────────────────────── */
+    .cta-sec {
+      text-align: center;
+      padding: 150px 24px;
+      position: relative; overflow: hidden;
+    }
+    .cta-sec::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(255,255,255,.042) 0%, transparent 65%);
+    }
+    .cta-sec .container { position: relative; }
+    .cta-sec .h2 { max-width: 720px; margin-left: auto; margin-right: auto; }
+    .cta-sec .sub { max-width: 480px; margin: 0 auto 48px; text-align: center; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 11px;
+      background: var(--wa); color: #fff;
+      padding: 18px 42px; border-radius: 12px;
+      font-size: 17px; font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(37,211,102,.26);
+      transition: all .35s;
+    }
+    .btn-wa:hover { background: #20c25c; transform: translateY(-3px); box-shadow: 0 18px 48px rgba(37,211,102,.36); }
+    .btn-wa svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+    /* ─── INSTAGRAM ─────────────────────────── */
+    .nav-ig {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--gray);
+      text-decoration: none;
+      transition: all .25s;
+      flex-shrink: 0;
+    }
+    .nav-ig:hover { border-color: rgba(255,255,255,.25); color: var(--white); background: var(--glass-h); }
+    .nav-ig svg { width: 16px; height: 16px; }
+
+    .btn-ig-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--gray); text-decoration: none;
+      font-size: 14px; font-weight: 400;
+      transition: color .25s;
+      margin-top: 20px;
+    }
+    .btn-ig-secondary:hover { color: var(--white); }
+    .btn-ig-secondary svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .foot-social { display: flex; align-items: center; gap: 12px; }
+    .foot-social a {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: var(--gray); text-decoration: none;
+      font-size: 13px; transition: color .25s;
+    }
+    .foot-social a:hover { color: var(--white); }
+    .foot-social svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ─── FOOTER ─────────────────────────────── */
+    footer { padding: 44px 24px; border-top: 1px solid var(--border); }
+    .foot-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .foot-logo { font-size: 20px; font-weight: 900; letter-spacing: -1px; }
+    .foot-links { display: flex; gap: 24px; list-style: none; }
+    .foot-links a { color: var(--gray); text-decoration: none; font-size: 14px; transition: color .25s; }
+    .foot-links a:hover { color: var(--white); }
+    .foot-copy { font-size: 13px; color: #555; }
+
+    /* ─── KEYFRAMES ──────────────────────────── */
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-18px); } to { opacity:1; transform:none; } }
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(28px);  } to { opacity:1; transform:none; } }
+    @keyframes blink    { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+    @keyframes arrowBounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(9px);} }
+
+    /* ─── RESPONSIVE ─────────────────────────── */
+    @media(max-width:1024px) {
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .dif-grid { grid-template-columns: repeat(3,1fr); }
+      .proc-grid { grid-template-columns: repeat(2,1fr); }
+      .planos-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:768px) {
+      #nav { padding: 16px 20px; }
+      #nav.scrolled { padding: 12px 20px; }
+      .nav-links {
+        display: none; position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(5,5,5,.97);
+        backdrop-filter: blur(24px);
+        flex-direction: column; justify-content: center; align-items: center;
+        gap: 28px; font-size: 18px;
+        z-index: 998;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 18px !important; }
+      .hamburger { display: flex; z-index: 1000; }
+      section { padding: 80px 20px; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .services-grid { grid-template-columns: 1fr; }
+      .dif-grid { grid-template-columns: repeat(2,1fr); }
+      .proc-grid { grid-template-columns: 1fr; }
+      .planos-grid { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width:480px) {
+      .dif-grid { grid-template-columns: 1fr; }
+      .hero h1 { letter-spacing: -1.5px; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-w, .btn-o { width: 100%; max-width: 320px; justify-content: center; }
+      .foot-inner { flex-direction: column; text-align: center; }
+      .foot-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img
+      src="https://i.ibb.co/CpwFNC3c/Whats-App-Image-2026-05-13-at-14-33-47-11zon.jpg"
+      alt="HUB"
+      onerror="this.style.display='none';document.querySelector('.nav-logo-txt').style.display='block'">
+    <span class="nav-logo-txt" style="display:none">HUB</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicos" class="nav-link-item">Serviços</a></li>
+    <li><a href="#diferenciais" class="nav-link-item">Diferenciais</a></li>
+    <li><a href="#processo" class="nav-link-item">Processo</a></li>
+    <li><a href="#planos" class="nav-link-item">Planos</a></li>
+    <li><a href="#faq" class="nav-link-item">FAQ</a></li>
+    <li>
+      <a href="https://instagram.com/hubagenciaa" class="nav-ig" target="_blank" rel="noopener" aria-label="Instagram @hubagenciaa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://wa.me/5566999223376?text=Ol%C3%A1%20HUB%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20reuni%C3%A3o%20estrat%C3%A9gica%20para%20minha%20empresa."
+         class="nav-cta" target="_blank" rel="noopener">Marcar Reunião</a>
+    </li>
+  </ul>
+  <button class="hamburger" id="hbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i></i> Agência de Marketing Digital</div>
+    <h1>Transformamos atenção<br><em>em clientes.</em></h1>
+    <p>Sites, tráfego pago, automações e estratégias para empresas que querem crescer de verdade.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5566999223376?text=Ol%C3%A1%20HUB%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20reuni%C3%A3o%20estrat%C3%A9gica%20para%20minha%20empresa."
+         class="btn-w" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Marcar Reunião
+      </a>
+      <a href="https://wa.me/5566999223376?text=Ol%C3%A1%20HUB%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20reuni%C3%A3o%20estrat%C3%A9gica%20para%20minha%20empresa."
+         class="btn-o" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Solicitar Diagnóstico
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS BAR ═══════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="stat-val">+150</div>
+      <div class="stat-lbl">Clientes atendidos</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-val">98%</div>
+      <div class="stat-lbl">Taxa de satisfação</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-val">R$12M+</div>
+      <div class="stat-lbl">Investido em tráfego</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-val">5★</div>
+      <div class="stat-lbl">Avaliações Google</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVIÇOS ═══════════════ -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="services-hd">
+      <span class="label reveal">Serviços</span>
+      <h2 class="h2 reveal">O que fazemos</h2>
+      <p class="sub reveal">Soluções completas de marketing digital para acelerar o crescimento do seu negócio.</p>
+    </div>
+    <div class="services-grid reveal">
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <h3>Tráfego Pago</h3>
+        <p>Campanhas estratégicas no Google, Meta, TikTok e YouTube para gerar leads e vendas com máximo ROI.</p>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <h3>Landing Pages</h3>
+        <p>Páginas de alta conversão criadas para transformar visitantes em leads e leads em clientes pagantes.</p>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Sites</h3>
+        <p>Sites institucionais e e-commerces modernos, rápidos e otimizados para SEO e conversão.</p>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+        </div>
+        <h3>Automação WhatsApp</h3>
+        <p>Chatbots inteligentes e fluxos automatizados para nutrir, qualificar e converter leads no WhatsApp.</p>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3>Branding</h3>
+        <p>Identidade visual premium que posiciona sua marca como referência e gera autoridade no mercado.</p>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/>
+          </svg>
+        </div>
+        <h3>Funis de Conversão</h3>
+        <p>Estruturas completas de vendas que guiam o cliente do primeiro contato ao fechamento automatizado.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DIFERENCIAIS ═══════════════ -->
+<section id="diferenciais">
+  <div class="container">
+    <div style="text-align:center">
+      <span class="label reveal" style="text-align:center">Por que a HUB</span>
+      <h2 class="h2 reveal" style="max-width:600px;margin:0 auto 18px">Nossa diferença está nos resultados</h2>
+    </div>
+    <div class="dif-grid">
+      <div class="dif reveal">
+        <div class="dif-num">01</div>
+        <h3>Estratégia Personalizada</h3>
+        <p>Cada cliente tem um plano único criado para seu mercado e objetivos.</p>
+      </div>
+      <div class="dif reveal">
+        <div class="dif-num">02</div>
+        <h3>Atendimento Rápido</h3>
+        <p>Respostas e entregas ágeis. Sem burocracia, sem espera desnecessária.</p>
+      </div>
+      <div class="dif reveal">
+        <div class="dif-num">03</div>
+        <h3>Automação Inteligente</h3>
+        <p>Processos que trabalham por você 24/7, gerando resultados no piloto automático.</p>
+      </div>
+      <div class="dif reveal">
+        <div class="dif-num">04</div>
+        <h3>Foco em Conversão</h3>
+        <p>Tudo que fazemos é orientado a gerar clientes e vendas reais para você.</p>
+      </div>
+      <div class="dif reveal">
+        <div class="dif-num">05</div>
+        <h3>Performance & Dados</h3>
+        <p>Decisões baseadas em dados. Métricas transparentes e relatórios claros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROCESSO ═══════════════ -->
+<section class="processo" id="processo">
+  <div class="container">
+    <span class="label reveal">Como trabalhamos</span>
+    <h2 class="h2 reveal">Processo simples,<br>resultado consistente.</h2>
+    <div class="proc-grid">
+
+      <div class="proc-step reveal">
+        <div class="proc-bg-num">01</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </div>
+        <h3>Diagnóstico</h3>
+        <p>Analisamos seu negócio, mercado, concorrência e oportunidades para encontrar os maiores potenciais de crescimento.</p>
+      </div>
+
+      <div class="proc-step reveal">
+        <div class="proc-bg-num">02</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+          </svg>
+        </div>
+        <h3>Estratégia</h3>
+        <p>Criamos um plano de ação personalizado com canais, metas, cronograma e métricas de sucesso bem definidas.</p>
+      </div>
+
+      <div class="proc-step reveal">
+        <div class="proc-bg-num">03</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <h3>Execução</h3>
+        <p>Nosso time coloca tudo em prática com velocidade e precisão: campanhas, páginas, automações e conteúdo.</p>
+      </div>
+
+      <div class="proc-step reveal">
+        <div class="proc-bg-num">04</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+          </svg>
+        </div>
+        <h3>Escala</h3>
+        <p>Otimizamos continuamente com dados para escalar o que funciona e maximizar o retorno sobre investimento.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PLANOS ═══════════════ -->
+<section id="planos">
+  <div class="container">
+    <span class="label reveal">Investimento</span>
+    <h2 class="h2 reveal">Planos para cada<br>fase do seu negócio.</h2>
+    <p class="sub reveal">Transparência total. Sem surpresas. Resultados previsíveis.</p>
+    <div class="planos-grid">
+
+      <div class="plano reveal">
+        <p class="plano-name">Starter</p>
+        <div class="plano-price">Sob consulta</div>
+        <p class="plano-desc">Para negócios que estão começando a crescer no digital.</p>
+        <ul class="plano-features">
+          <li>Landing Page profissional</li>
+          <li>Tráfego pago (Meta ou Google)</li>
+          <li>Configuração de pixel e rastreamento</li>
+          <li>Relatório mensal de resultados</li>
+          <li>Suporte via WhatsApp</li>
+        </ul>
+        <a href="https://wa.me/5566999223376?text=Ol%C3%A1%20HUB%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20reuni%C3%A3o%20estrat%C3%A9gica%20para%20minha%20empresa."
+           class="btn-plan btn-plan-o" target="_blank" rel="noopener">Falar com especialista</a>
+      </div>
+
+      <div class="plano feat reveal">
+        <div class="plano-badge">Mais popular</div>
+        <p class="plano-name">Growth</p>
+        <div class="plano-price">Sob consulta</div>
+        <p class="plano-desc">Para empresas prontas para escalar com consistência.</p>
+        <ul class="plano-features">
+          <li>Site completo + Landing Pages</li>
+          <li>Tráfego pago multicanal</li>
+          <li>Automação de WhatsApp</li>
+          <li>Funil de conversão completo</li>
+          <li>Gestão e otimização de campanhas</li>
+          <li>Relatórios semanais + reunião mensal</li>
+        </ul>
+        <a href="https://wa.me/5566999223376?text=Ol%C3%A1%20HUB%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20reuni%C3%A3o%20estrat%C3%A9gica%20para%20minha%20empresa."
+           class="btn-plan btn-plan-s" target="_blank" rel="noopener">Marcar Reunião</a>
+      </div>
+
+      <div class="plano reveal">
+        <p class="plano-name">Scale</p>
+        <div class="plano-price">Sob consulta</div>
+        <p class="plano-desc">Para empresas em expansão que precisam de parceiro estratégico.</p>
+        <ul class="plano-features">
+          <li>Tudo do plano Growth</li>
+          <li>Branding & identidade visual</li>
+          <li>Estratégia de conteúdo</li>
+          <li>SEO técnico avançado</li>
+          <li>Consultoria dedicada semanal</li>
+          <li>Acesso prioritário ao time</li>
+        </ul>
+        <a href="https://wa.me/5566999223376?text=Ol%C3%A1%20HUB%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20reuni%C3%A3o%20estrat%C3%A9gica%20para%20minha%20empresa."
+           class="btn-plan btn-plan-o" target="_blank" rel="noopener">Falar com especialista</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div style="text-align:center">
+      <span class="label reveal">Dúvidas</span>
+      <h2 class="h2 reveal">Perguntas frequentes</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Quanto tempo para ver resultados? <span class="faq-ico">+</span></div>
+        <div class="faq-a"><p>Os primeiros resultados geralmente aparecem entre 2 a 4 semanas após o início das campanhas. Resultados consistentes e escaláveis se consolidam entre 60 e 90 dias, dependendo do mercado, investimento e canais utilizados.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Vocês atendem qualquer tipo de negócio? <span class="faq-ico">+</span></div>
+        <div class="faq-a"><p>Trabalhamos com empresas dos mais variados segmentos — serviços locais, e-commerce, prestadores de serviço, clínicas, imobiliárias, infoprodutores e muito mais. Fazemos uma análise inicial para garantir que conseguimos entregar resultado real para o seu negócio.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Preciso ter um site para começar? <span class="faq-ico">+</span></div>
+        <div class="faq-a"><p>Não. Podemos começar com uma landing page de alta conversão que desenvolvemos para você. Se quiser um site completo, também fazemos isso como parte do nosso pacote.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Como funciona o acompanhamento? <span class="faq-ico">+</span></div>
+        <div class="faq-a"><p>Temos um processo de acompanhamento estruturado com relatórios periódicos, acesso a um dashboard de resultados e reuniões de alinhamento. Você sempre saberá exatamente onde seu investimento está sendo aplicado e quais resultados está gerando.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Qual é o investimento mínimo em tráfego pago? <span class="faq-ico">+</span></div>
+        <div class="faq-a"><p>O investimento em tráfego (verba de mídia) varia conforme o mercado e objetivos. Na nossa reunião de diagnóstico, indicamos o investimento ideal para sua situação e maximizamos cada real investido.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Como é feito o contrato? <span class="faq-ico">+</span></div>
+        <div class="faq-a"><p>Trabalhamos com contratos claros e transparentes, definindo escopo, prazos e entregas. Após a reunião de diagnóstico e aprovação da proposta, o contrato é formalizado digitalmente em até 24 horas.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA FINAL ═══════════════ -->
+<section class="cta-sec">
+  <div class="container">
+    <span class="label reveal" style="text-align:center;display:block">Pronto para crescer?</span>
+    <h2 class="h2 reveal" style="text-align:center">Vamos transformar seu marketing<br>em uma máquina de vendas.</h2>
+    <p class="sub reveal" style="text-align:center;margin-top:16px">Fale agora com nossa equipe e descubra como podemos acelerar o crescimento do seu negócio.</p>
+    <a href="https://wa.me/5566999223376?text=Ol%C3%A1%20HUB%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20reuni%C3%A3o%20estrat%C3%A9gica%20para%20minha%20empresa."
+       class="btn-wa reveal" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Marcar Reunião Estratégica
+    </a>
+    <br>
+    <a href="https://instagram.com/hubagenciaa" class="btn-ig-secondary reveal" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/>
+      </svg>
+      Acompanhe a HUB no Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-logo">HUB</div>
+    <ul class="foot-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="foot-social">
+      <a href="https://instagram.com/hubagenciaa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/>
+        </svg>
+        @hubagenciaa
+      </a>
+    </div>
+    <p class="foot-copy">© 2026 HUB Agência de Marketing. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  // ── Navbar scroll ──────────────────────
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), { passive: true });
+
+  // ── Hamburger menu ─────────────────────
+  const hbg = document.getElementById('hbg');
+  const nl  = document.getElementById('navLinks');
+  hbg.addEventListener('click', () => {
+    hbg.classList.toggle('open');
+    nl.classList.toggle('open');
+    document.body.style.overflow = nl.classList.contains('open') ? 'hidden' : '';
+  });
+  nl.querySelectorAll('.nav-link-item').forEach(a => a.addEventListener('click', () => {
+    hbg.classList.remove('open');
+    nl.classList.remove('open');
+    document.body.style.overflow = '';
+  }));
+
+  // ── Scroll reveal ──────────────────────
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ── FAQ accordion ──────────────────────
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-ico').textContent = '+';
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        q.querySelector('.faq-ico').textContent = '−';
+      }
+    });
+  });
+
+  // ── Staggered reveal for grid children ─
+  document.querySelectorAll('.services-grid, .dif-grid, .proc-grid, .planos-grid').forEach(grid => {
+    grid.querySelectorAll(':scope > *').forEach((child, i) => {
+      child.style.transitionDelay = (i * 0.07) + 's';
+    });
+  });
+</script>
+</body>
+</html>
